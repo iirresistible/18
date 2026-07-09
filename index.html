@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bizim Günümüz</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      background: radial-gradient(circle at top, #ffd1e8, #c471ed, #5f0a87);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      color: white;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 24px;
+      animation: floatUp 8s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+      }
+      20% { opacity: 0.8; }
+      to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      width: 90%;
+      max-width: 430px;
+      padding: 35px 25px;
+      text-align: center;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+      border: 1px solid rgba(255,255,255,0.35);
+      z-index: 2;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .date {
+      font-size: 16px;
+      opacity: 0.9;
+      margin-bottom: 28px;
+    }
+
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 25px;
+    }
+
+    .box {
+      background: rgba(255,255,255,0.22);
+      border-radius: 18px;
+      padding: 14px 6px;
+    }
+
+    .num {
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    .label {
+      font-size: 12px;
+      opacity: 0.85;
+      margin-top: 4px;
+    }
+
+    button {
+      border: none;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff6fae, #ffb3d9);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(255, 80, 150, 0.4);
+    }
+
+    .message {
+      margin-top: 18px;
+      min-height: 24px;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hearts" id="hearts"></div>
+
+  <div class="card">
+    <h1>Bizim günümüz için geri sayım başladı</h1>
+    <div class="date">18 Haziran 2027 • 00:00</div>
+
+    <div class="countdown">
+      <div class="box">
+        <div class="num" id="days">0</div>
+        <div class="label">Gün</div>
+      </div>
+      <div class="box">
+        <div class="num" id="hours">0</div>
+        <div class="label">Saat</div>
+      </div>
+      <div class="box">
+        <div class="num" id="minutes">0</div>
+        <div class="label">Dakika</div>
+      </div>
+      <div class="box">
+        <div class="num" id="seconds">0</div>
+        <div class="label">Saniye</div>
+      </div>
+    </div>
+
+    <button onclick="lockedMessage()">Henüz açılmadı 🔒</button>
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    const targetDate = new Date("2027-06-18T00:00:00");
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = targetDate - now;
+
+      if (diff <= 0) {
+        document.body.innerHTML = `
+          <div class="card">
+            <h1>Hoş geldin 💗</h1>
+            <p>Artık bu sayfanın içini tasarlayabiliriz.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = hours;
+      document.getElementById("minutes").textContent = minutes;
+      document.getElementById("seconds").textContent = seconds;
+    }
+
+    function lockedMessage() {
+      document.getElementById("message").textContent =
+        "Biraz daha beklemelisin… zamanı gelince burası açılacak 💗";
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    const hearts = document.getElementById("hearts");
+
+    for (let i = 0; i < 28; i++) {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = "💗";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDelay = Math.random() * 8 + "s";
+      heart.style.fontSize = 16 + Math.random() * 24 + "px";
+      hearts.appendChild(heart);
+    }
+  </script>
+
+</body>
+</html>
